@@ -21,6 +21,7 @@
     "jquery.maskedinput": "^1.4.1",
     "slick-carousel": "^1.8.1",
     "jquery.countdown": "^2.2.0",
-    "underscore": "^1.13.4"
+    "underscore": "^1.13.4",
+    "js-cookie": "2.2.1"
   }
 }

@@ -32,17 +32,17 @@
 			.calc.flex
 				.form-group.form-field
 					input.form-control(type="text" placeholder="Тема" name="theme" value="Расчёт потолка" autocomplete="off")
-					label
+					//- label
 						span Тема
 				.form-group.form-field
 					input.form-control(type="text" placeholder="Фамилия" name="last_name" value="[+last_name.value+]" autocomplete="off")
-					label
+					//- label
 						span Фамилия
-				.form-group.form-field
+				//-.form-group.form-field
 					input.form-control(type="text" name="first_name" placeholder="Имя" value="[+first_name.value+]" autocomplete="off" required)
 					label
 						span Имя
-				.form-group.form-field
+				//-.form-group.form-field
 					input.form-control(type="text" name="phone" placeholder="Телефон" value="[+phone.value+]" autocomplete="off" required)
 					label
 						span Телефон
@@ -56,12 +56,12 @@
 						input.form-control(type="checkbox" name="action")
 						span
 							|&nbsp; я являюсь новосёлом и/или пенсионером
-				.form-group.form-field.text-center.form-buttons
+				.form-group.form-field.text-right.form-buttons
 					button.btn.btn-default(type="submit")
-						|ОТПРАВИТЬ
-					button.btn.btn-default(type="reset")
+						|ПЕРЕЙТИ В MAX
+					//- button.btn.btn-default(type="reset")
 						|СБРОСИТЬ
-					p.text-center(style="margin-top: 0.7em;")
+					//- p.text-center(style="margin-top: 0.7em;")
 						small
 							|Отправляя форму Вы соглашаетесь с&nbsp;
 							a(href="[~31~]" target="_blank" rel="nofollow")

@@ -13,7 +13,7 @@ const gulp = require('gulp'),
 	uglify = require('gulp-uglify'),
 	pug = require('gulp-pug'),
 	rename = require('gulp-rename'),
-	woff = require('gulp-ttf2woff'),
+	ttf2woff = require('gulp-ttf2woff'),
 	woff2 = require('gulp-ttf2woff2'),
 	imagemin = require('gulp-imagemin'),
 	ftp = require('vinyl-ftp'),
@@ -169,6 +169,7 @@ gulp.task('jsApp', function(){
 	// jQuery and plugins
 	return gulp.src(
 			[
+				'bower_components/js-cookie/src/js.cookie.js',
 				'bower_components/jquery/dist/jquery.js',
 				//'bower_components/fancybox/dist/jquery.fancybox.js',
 				"bower_components/fancybox/src/js/core.js",
@@ -271,14 +272,20 @@ gulp.task('htmlTpl', function(){
  * FONTS
  * == START ==
 **/
-gulp.task('woff', function(){
+gulp.task('ttf2woff', function(){
 	return gulp.src(
 			[
 				'src/fonts/*.ttf'
 			]
 		)
 		.pipe(debug(deb))
-		.pipe(woff())
+		.pipe(
+			ttf2woff(
+				{
+					clone: false
+				}
+			)
+		)
 		.pipe(gulp.dest(out + `fonts`));
 });
 
@@ -427,7 +434,7 @@ gulp.task(
 	'default',
 	gulp.series(
 		'cleanzip',
-		'woff',
+		'ttf2woff',
 		'woff2',
 		'copyttf',
 		'copywoff2',
@@ -446,7 +453,7 @@ gulp.task(
 	'from_home',
 	gulp.series(
 		'cleanzip',
-		'woff',
+		'ttf2woff',
 		'woff2',
 		'copyttf',
 		'copywoff2',

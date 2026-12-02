@@ -233,6 +233,10 @@
 	$(document)
 	.on('click', ".zamer-btn", function(e){
 		e.preventDefault();
+		// Пока отправляем в MAX
+		window.open("https://max.ru/u/f9LHodD0cOLqAnY1W1-im4IIE0e04mcupo-aKBKqfhTEXavaHQAUtsPux3w");
+		// Пока отключяаем
+		return false;
 		let form = $('.formzamer'),
 			theme = $('input[name=theme]', form);
 		$.fancybox.open(form, {
@@ -246,6 +250,10 @@
 	})
 	.on('click', ".callme-btn", function(e){
 		e.preventDefault();
+		// Пока отправляем в MAX
+		window.open("https://max.ru/u/f9LHodD0cOLqAnY1W1-im4IIE0e04mcupo-aKBKqfhTEXavaHQAUtsPux3w");
+		// Пока отключяаем
+		return false;
 		let form = $('.formcallme'),
 			theme = $('input[name=theme]', form);
 		$.fancybox.open(form, {
@@ -259,6 +267,10 @@
 	})
 	.on('submit', "#callme_potolok, #zamer_potolok", function(e){
 		e.preventDefault();
+		// Пока отправляем в MAX
+		window.open("https://max.ru/u/f9LHodD0cOLqAnY1W1-im4IIE0e04mcupo-aKBKqfhTEXavaHQAUtsPux3w");
+		// Пока отключяаем
+		return false;
 		const ids = this.id.split('_'),
 			id = ids[0],
 			formData = new FormData(this),
@@ -306,6 +318,10 @@
 	})
 	.on('submit', '#form_calc', function(e){
 		e.preventDefault();
+		// Пока отправляем в MAX
+		window.open("https://max.ru/u/f9LHodD0cOLqAnY1W1-im4IIE0e04mcupo-aKBKqfhTEXavaHQAUtsPux3w");
+		// Пока отключаем
+		return false;
 		const form_calc = $(this),
 			ids = this.id.split('_'),
 			id = ids[0],
@@ -412,8 +428,60 @@
 		return !1;
 	})
 	.on('click', '[type=submit]', function(e){
+		e.preventDefault();
+		// Пока отправляем в MAX
+		window.open("https://max.ru/u/f9LHodD0cOLqAnY1W1-im4IIE0e04mcupo-aKBKqfhTEXavaHQAUtsPux3w");
+		// Пока отключяаем
+		return false;
 		console.log(e);
 		console.log('submit');
+	})
+	/**!
+	** Cookies
+	* Обеспечить выбор пользователя. Включение и отключение аналитики.
+	* Часть логики ложится на серверную часть.
+	* Здесь собираем только техническую часть куков для показа банеров.
+	*
+	*/
+	.on('click', '.cookie-banner button', (e) => {
+		const id = e.target.id;
+		const now = new Date();
+		now.setDate(now.getDate() + 7);
+		switch (id) {
+			case "accept_policy":
+				// Установка cookie
+				Cookies.set('accept_policy', 'true', {
+					path: '/',
+					expires: now,
+					domain: window.location.hostname,
+					secure: true,
+				});
+				// Удаление cookie cancel_policy
+				Cookies.remove('cancel_policy');
+				// Скрываем блок
+				$('.cookie-banner').addClass('close_policy');
+				break;
+			case "cancel_policy":
+				// Установка cookie
+				Cookies.set('cancel_policy', 'true', {
+					path: '/',
+					expires: now,
+					domain: window.location.hostname,
+					secure: true,
+				});
+				// Удаление cookie accept_policy
+				Cookies.remove('accept_policy');
+				// Скрываем блок
+				$('.cookie-banner').addClass('close_policy');
+				break;
+			case "close_policy":
+				// Скрываем блок
+				$('.cookie-banner').addClass('close_policy');
+				break;
+			default:
+				console.warn("Undefined button Cookie Banner");
+				break;
+		}
 	});
 	/**
 	 * Set scroll position
