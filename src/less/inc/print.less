@@ -14,8 +14,20 @@
 	.content-buttons,
 	.footer,
 	.pagination,
-	.scrollup {
+	.scrollup,
+	button,
+	input,
+	textarea,
+	a.btn {
 		display: none !important;
 	}
-
+	[class^="icon-"],
+	[class*=" icon-"],
+	.news-item-time,
+	a {
+		&,
+		&::before {
+			color: var(--color);
+		}
+	}
 }
